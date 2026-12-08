@@ -4,6 +4,7 @@ import 'admin_dashboard_screen.dart';
 import 'admin_home_screen.dart';
 import 'admin_orders_screen.dart';
 import 'admin_payments_screen.dart';
+import 'admin_tables_screen.dart';
 
 class AdminShell extends StatefulWidget {
   const AdminShell({super.key});
@@ -34,6 +35,7 @@ class _AdminShellState extends State<AdminShell> {
             const AdminHomeScreen(),
             const AdminOrdersScreen(),
             const AdminPaymentsScreen(),
+            const AdminTablesScreen(),
           ],
         ),
       ),
@@ -60,6 +62,11 @@ class _AdminShellState extends State<AdminShell> {
             icon: Icon(Icons.fact_check_outlined),
             selectedIcon: Icon(Icons.fact_check_rounded),
             label: 'Pembayaran',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.table_restaurant_outlined),
+            selectedIcon: Icon(Icons.table_restaurant_rounded),
+            label: 'Meja',
           ),
         ],
       ),

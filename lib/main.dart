@@ -11,6 +11,7 @@ import 'services/menu_service.dart';
 import 'services/order_service.dart';
 import 'services/payment_service.dart';
 import 'services/session_storage.dart';
+import 'services/table_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,6 +39,7 @@ Future<void> main() async {
         Provider<MenuService>(create: (_) => MenuService(apiClient)),
         Provider<OrderService>(create: (_) => OrderService(apiClient)),
         Provider<PaymentService>(create: (_) => PaymentService(apiClient)),
+        Provider<TableService>(create: (_) => TableService(apiClient)),
       ],
       child: const SeduhCoffeeApp(),
     ),

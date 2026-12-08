@@ -20,6 +20,7 @@ import 'package:frontendseduhcoffe/services/menu_service.dart';
 import 'package:frontendseduhcoffe/services/order_service.dart';
 import 'package:frontendseduhcoffe/services/payment_service.dart';
 import 'package:frontendseduhcoffe/services/session_storage.dart';
+import 'package:frontendseduhcoffe/services/table_service.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
@@ -107,6 +108,7 @@ Future<CartProvider> _pumpShell(
         Provider<MenuService>.value(value: _FakeMenuService(menus, session)),
         Provider<OrderService>.value(value: _FakeOrderService(session)),
         Provider<PaymentService>.value(value: _FakePaymentService(session)),
+        Provider<TableService>.value(value: TableService(ApiClient(session))),
       ],
       child: MaterialApp(home: shell),
     ),

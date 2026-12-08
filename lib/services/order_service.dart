@@ -134,4 +134,25 @@ class OrderService {
       body: {'payment_status': status.wire},
     );
   }
+
+  Future<Map<String, dynamic>> fetchDashboardStats({String? period}) async {
+    final query = Uri(
+      queryParameters: period == null ? {} : <String, String>{'period': period},
+    ).query;
+    final response = await _api.get('/api/dashboard/stats?$query');
+    final data = response['data'];
+    if (data is! Map<String, dynamic>) {
+      throw const ApiException('Statistik dashboard tidak dapat dibaca');
+    }
+    return Map<String, dynamic>.from(data);
+  }
+
+  Future<Map<String, dynamic>> fetchDashboardSales() async {
+    final response = await _api.get('/api/dashboard/sales');
+    final data = response['data'];
+    if (data is! Map<String, dynamic>) {
+      throw const ApiException('Data penjualan tidak dapat dibaca');
+    }
+    return Map<String, dynamic>.from(data);
+  }
 }

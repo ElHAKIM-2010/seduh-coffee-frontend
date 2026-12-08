@@ -18,6 +18,7 @@ import 'package:frontendseduhcoffe/services/menu_service.dart';
 import 'package:frontendseduhcoffe/services/order_service.dart';
 import 'package:frontendseduhcoffe/services/payment_service.dart';
 import 'package:frontendseduhcoffe/services/session_storage.dart';
+import 'package:frontendseduhcoffe/services/table_service.dart';
 import 'package:frontendseduhcoffe/widgets/auth_scaffold.dart';
 import 'package:frontendseduhcoffe/widgets/primary_button.dart';
 import 'package:frontendseduhcoffe/widgets/pressable_scale.dart';
@@ -64,6 +65,13 @@ class _FakeOrderService extends OrderService {
 
   @override
   Future<List<Order>> fetchOrders() async => [];
+
+  @override
+  Future<Map<String, dynamic>> fetchDashboardStats({String? period}) async =>
+      {};
+
+  @override
+  Future<Map<String, dynamic>> fetchDashboardSales() async => {};
 }
 
 class _FakePaymentService extends PaymentService {
@@ -100,6 +108,7 @@ void main() {
           ChangeNotifierProvider<CartProvider>(create: (_) => CartProvider()),
           Provider<OrderService>.value(value: _FakeOrderService(session)),
           Provider<PaymentService>.value(value: _FakePaymentService(session)),
+          Provider<TableService>.value(value: TableService(ApiClient(session))),
         ],
         child: const MaterialApp(home: AuthGate()),
       ),
@@ -145,6 +154,7 @@ void main() {
           ChangeNotifierProvider<CartProvider>(create: (_) => CartProvider()),
           Provider<OrderService>.value(value: _FakeOrderService(session)),
           Provider<PaymentService>.value(value: _FakePaymentService(session)),
+          Provider<TableService>.value(value: TableService(ApiClient(session))),
         ],
         child: const MaterialApp(home: AuthGate()),
       ),
